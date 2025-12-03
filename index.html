@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Proyectos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Sistema de Gestión de Proyectos</h1>
+        
+        <div id="mensaje" class="alert hidden"></div>
+        
+        <!-- Menú Principal -->
+        <div id="menuPrincipal" class="grid">
+            <div class="menu-card" onclick="mostrarSeccion('clientes')">
+                <h3>Clientes</h3>
+                <p>Gestionar información de clientes</p>
+            </div>
+            <div class="menu-card" onclick="mostrarSeccion('proyectos')">
+                <h3>Proyectos</h3>
+                <p>Administrar proyectos</p>
+            </div>
+            <div class="menu-card" onclick="mostrarSeccion('colaboradores')">
+                <h3>Colaboradores</h3>
+                <p>Gestionar colaboradores</p>
+            </div>
+            <div class="menu-card" onclick="mostrarSeccion('pagos')">
+                <h3>Pagos</h3>
+                <p>Registrar y consultar pagos</p>
+            </div>
+        </div>
+
+        <!-- Sección Clientes -->
+        <div id="seccionClientes" class="card hidden">
+            <button class="btn btn-secondary" onclick="volverMenu()">Volver al Menú</button>
+            <h2>Gestión de Clientes</h2>
+            <div class="form-section">
+                <div>
+                    <h3>Nuevo Cliente</h3>
+                    <div class="form-group">
+                        <label>Código Cliente</label>
+                        <input type="text" id="codigo_cliente" placeholder="Código Cliente">
+                    </div>
+                    <div class="form-group">
+                        <label>Razón Social</label>
+                        <input type="text" id="razon_social" placeholder="Razón Social">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="telefono_cliente" placeholder="Teléfono">
+                    </div>
+                    <div class="form-group">
+                        <label>Domicilio</label>
+                        <input type="text" id="domicilio_cliente" placeholder="Domicilio">
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarCliente()">Guardar Cliente</button>
+                </div>
+                <div>
+                    <div class="section-header">
+                        <h3>Lista de Clientes</h3>
+                        <button class="btn btn-success" onclick="cargarClientes()">Actualizar</button>
+                    </div>
+                    <div id="tablaClientes"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Proyectos -->
+        <div id="seccionProyectos" class="card hidden">
+            <button class="btn btn-secondary" onclick="volverMenu()">Volver al Menú</button>
+            <h2>Gestión de Proyectos</h2>
+            <div class="form-section">
+                <div>
+                    <h3>Nuevo Proyecto</h3>
+                    <div class="form-group">
+                        <label>Código Proyecto</label>
+                        <input type="text" id="codigo_proyecto" placeholder="Código Proyecto">
+                    </div>
+                    <div class="form-group">
+                        <label>Código Cliente</label>
+                        <input type="text" id="codigo_cliente_proyecto" placeholder="Código Cliente">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="descripcion_proyecto" placeholder="Descripción del proyecto"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Cuantía</label>
+                        <input type="number" id="cuantia" placeholder="Cuantía" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Inicio</label>
+                        <input type="date" id="fecha_inicio">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Fin</label>
+                        <input type="date" id="fecha_fin">
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarProyecto()">Guardar Proyecto</button>
+                </div>
+                <div>
+                    <div class="section-header">
+                        <h3>Lista de Proyectos</h3>
+                        <button class="btn btn-success" onclick="cargarProyectos()">Actualizar</button>
+                    </div>
+                    <div id="tablaProyectos"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Colaboradores -->
+        <div id="seccionColaboradores" class="card hidden">
+            <button class="btn btn-secondary" onclick="volverMenu()">Volver al Menú</button>
+            <h2>Gestión de Colaboradores</h2>
+            <div class="form-section">
+                <div>
+                    <h3>Nuevo Colaborador</h3>
+                    <div class="form-group">
+                        <label>NIF</label>
+                        <input type="text" id="nif" placeholder="NIF">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" placeholder="Nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Domicilio</label>
+                        <input type="text" id="domicilio_colaborador" placeholder="Domicilio">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="telefono_colaborador" placeholder="Teléfono">
+                    </div>
+                    <div class="form-group">
+                        <label>Banco</label>
+                        <input type="text" id="banco" placeholder="Nombre del banco">
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Cuenta</label>
+                        <input type="text" id="num_cuenta" placeholder="Número de cuenta">
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarColaborador()">Guardar Colaborador</button>
+                </div>
+                <div>
+                    <div class="section-header">
+                        <h3>Lista de Colaboradores</h3>
+                        <button class="btn btn-success" onclick="cargarColaboradores()">Actualizar</button>
+                    </div>
+                    <div id="tablaColaboradores"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Pagos -->
+        <div id="seccionPagos" class="card hidden">
+            <button class="btn btn-secondary" onclick="volverMenu()">Volver al Menú</button>
+            <h2>Gestión de Pagos</h2>
+            <div class="form-section">
+                <div>
+                    <h3>Nuevo Pago</h3>
+                    <div class="form-group">
+                        <label>Concepto</label>
+                        <input type="text" id="concepto" placeholder="Concepto del pago">
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad</label>
+                        <input type="number" id="cantidad" placeholder="Cantidad" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Pago</label>
+                        <input type="date" id="fecha_pago">
+                    </div>
+                    <div class="form-group">
+                        <label>NIF Colaborador</label>
+                        <input type="text" id="nif_colaborador_pago" placeholder="NIF del colaborador">
+                    </div>
+                    <div class="form-group">
+                        <label>Código Tipo Pago</label>
+                        <input type="text" id="codigo_tipo_pago" placeholder="TRANSF, EFECT, CHEQUE, TARJ">
+                    </div>
+                    <button class="btn btn-primary" onclick="guardarPago()">Guardar Pago</button>
+                </div>
+                <div>
+                    <div class="section-header">
+                        <h3>Lista de Pagos</h3>
+                        <button class="btn btn-success" onclick="cargarPagos()">Actualizar</button>
+                    </div>
+                    <div id="tablaPagos"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
